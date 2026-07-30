@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Nida Experience ✨</title>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --bg: #090a0f;
+      --card-bg: rgba(22, 27, 34, 0.7);
+      --accent: #ff2a6d;
+      --accent-glow: rgba(255, 42, 109, 0.4);
+      --cyan: #05d9e8;
+      --text: #f0f6fc;
+      --subtext: #8b949e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Glowing background blur effect */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, var(--accent-glow) 0%, rgba(0,0,0,0) 70%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 600px;
+      width: 100%;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 30px 0 20px 0;
+    }
+
+    .vip-tag {
+      background: linear-gradient(90deg, var(--accent), var(--cyan));
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      box-shadow: 0 0 15px var(--accent-glow);
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin: 15px 0 5px 0;
+      background: linear-gradient(45deg, #ff2a6d, #05d9e8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 30px rgba(255, 42, 109, 0.3);
+    }
+
+    /* Floating Music Bar */
+    .music-player {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 25px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+    }
+
+    .track-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .disc {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(45deg, var(--accent), var(--cyan));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      animation: spin 4s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .disc.playing {
+      animation-play-state: running;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    .play-btn {
+      background: var(--accent);
+      border: none;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px var(--accent);
+    }
+
+    /* VIP Receipt Card */
+    .receipt-card {
+      background: #ffffff;
+      color: #000;
+      padding: 25px;
+      border-radius: 12px;
+      font-family: "Courier New", Courier, monospace;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    .receipt-header {
+      text-align: center;
+      border-bottom: 2px dashed #000;
+      padding-bottom: 10px;
+      margin-bottom: 15px;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 10px 0;
+      font-size: 0.95rem;
+    }
+
+    .receipt-footer {
+      border-top: 2px dashed #000;
+      padding-top: 12px;
+      margin-top: 15px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    /* Buttons */
+    .btn-action {
+      width: 100%;
+      background: linear-gradient(90deg, var(--accent), #ff5e62);
+      color: white;
+      border: none;
+      padding: 16px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 20px var(--accent-glow);
+    }
+
+    .btn-action:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px var(--accent);
+    }
+
+    /* Compliment Box */
+    .compliment-box {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    #fact-display {
+      font-size: 1.1rem;
+      color: #e6edf3;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-style: italic;
+    }
+
+    /* Interactive Agreement Box */
+    .agreement-box {
+      background: var(--card-bg);
+      border: 1px dashed var(--cyan);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- Hero Header -->
+    <section class="hero">
+      <span class="vip-tag">VIP ACCESS AUTHORIZED</span>
+      <h1>Nida's Universe ✨</h1>
+      <p style="color: var(--subtext); margin-top: 5px;">Warning: High levels of chaotic energy & royalty inside.</p>
+    </section>
+
+    <!-- Custom Music Player -->
+    <div class="music-player">
+      <div class="track-info">
+        <div class="disc" id="disc">🎵</div>
+        <div>
+          <div style="font-weight: bold; font-size: 0.95rem;">Nida's Vibe Soundtrack</div>
+          <div style="font-size: 0.8rem; color: var(--subtext);">Playing: Friendship Anthem</div>
+        </div>
+      </div>
+      <button class="play-btn" id="playBtn" onclick="toggleAudio()">Play 🔊</button>
+      <!-- You can replace the audio URL below with any audio track link you like! -->
+      <audio id="bgMusic" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+    </div>
+
+    <!-- Celebration Button -->
+    <button class="btn-action" onclick="triggerConfetti()">Press To Hype Nida Up 🎉</button>
+
+    <!-- Bestie Receipt -->
+    <div class="receipt-card">
+      <div class="receipt-header">
+        <h2>OFFICIAL FRIENDSHIP RECEIPT</h2>
+        <p>CUSTOMER: NIDA | ISSUED: TODAY</p>
+      </div>
+      <div class="receipt-row">
+        <span>Main Character Energy</span>
+        <span>100/100</span>
+      </div>
+      <div class="receipt-row">
+        <span>Late Night Voice Notes</span>
+        <span>∞ Hours</span>
+      </div>
+      <div class="receipt-row">
+        <span>Attitude & Drama Control</span>
+        <span>Flawless</span>
+      </div>
+      <div class="receipt-row">
+        <span>Bad Decision Prevention</span>
+        <span>Saved 9,999x</span>
+      </div>
+      <div class="receipt-footer">
+        STATUS: BEST FRIEND FOR LIFE ❤️
+      </div>
+    </div>
+
+    <!-- Random Nida Fact Generator -->
+    <div class="compliment-box">
+      <h3>Cold Hard Facts About Nida 🎲</h3>
+      <p id="fact-display">Click below to load an undeniable truth about Nida.</p>
+      <button class="btn-action" style="margin-bottom: 0; background: #21262d; box-shadow: none;" onclick="generateFact()">Tell Me Another 💬</button>
+    </div>
+
+    <!-- Bestie Lifetime Agreement -->
+    <div class="agreement-box">
+      <h3>🔒 Lifetime Bestie Contract</h3>
+      <p style="color: var(--subtext); font-size: 0.9rem;">By staying on this page, Nida agrees to remain the coolest person ever for the next 100 years.</p>
+      <button id="agreeBtn" class="play-btn" style="background: var(--cyan); color: #000;" onclick="signContract()">Accept Terms ✍️</button>
+    </div>
+
+  </div>
+
+  <script>
+    // Audio Toggle Logic
+    const audio = document.getElementById('bgMusic');
+    const playBtn = document.getElementById('playBtn');
+    const disc = document.getElementById('disc');
+
+    function toggleAudio() {
+      if (audio.paused) {
+        audio.play();
+        playBtn.innerText = "Pause ⏸️";
+        disc.classList.add('playing');
+      } else {
+        audio.pause();
+        playBtn.innerText = "Play 🔊";
+        disc.classList.remove('playing');
+      }
+    }
+
+    // Confetti Cannon
+    function triggerConfetti() {
+      confetti({
+        particleCount: 120,
+        spread: 80,
+        origin: { y: 0.6 }
+      });
+    }
+
+    // Nida Facts Array (Customize these inside quotes!)
+    const facts = [
+      "Nida doesn't follow trends; trends try to keep up with Nida.",
+      "If having flawless taste was a crime, Nida would be serving a life sentence.",
+      "The group chat is literally dead until Nida drops a message.",
+      "Nida's level of loyalty and realness is strictly 1-in-a-million.",
+      "Scientists confirm: 99% of inside jokes in this friendship were started by Nida."
+    ];
+
+    function generateFact() {
+      const randomIndex = Math.floor(Math.random() * facts.length);
+      document.getElementById('fact-display').innerText = `"${facts[randomIndex]}"`;
+    }
+
+    // Interactive Contract Signing
+    function signContract() {
+      const btn = document.getElementById('agreeBtn');
+      btn.innerText = "Signed Forever! 🔒";
+      btn.style.background = "#2ea44f";
+      btn.style.color = "#ffffff";
+      triggerConfetti();
+    }
+  </script>
+
+</body>
+  </html>
+  
